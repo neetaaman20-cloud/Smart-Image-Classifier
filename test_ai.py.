@@ -1,0 +1,31 @@
+import tensorflow as tf
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Load your saved model
+model = tf.keras.models.load_model('image_classifier_model.h5')
+
+# 2. Load the data again just to get test images
+(_, _), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
+
+# 3. Pick a random image from the test set (e.g., image #100)
+index = 100 
+test_image = x_test[index]
+true_label = y_test[index]
+
+# 4. Prepare the image for the model
+img_for_model = test_image / 255.0
+img_for_model = img_for_model.reshape(1, 28, 28)
+
+# 5. Make the prediction
+prediction = model.predict(img_for_model)
+predicted_label = np.argmax(prediction)
+
+print(f"--- AI TEST RESULT ---")
+print(f"Actual Number: {true_label}")
+print(f"AI Prediction: {predicted_label}")
+
+if true_label == predicted_label:
+    print("✅ SUCCESS: The AI got it right!")
+else:
+    print("❌ FAIL: The AI made a mistake.")
